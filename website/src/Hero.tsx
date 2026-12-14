@@ -85,8 +85,7 @@ export function Hero() {
     <div className="wrap hero-inner">
       <div className="hero-copy">
         <p className="metadata">
-          <a href={paper.url} target="_blank" rel="noreferrer">arXiv:{paper.arxivId}v3<Icon name="arrow" /></a>
-          <time dateTime="2026-10-01">1 October 2026</time>
+          <a href={paper.url} target="_blank" rel="noreferrer">arXiv:{paper.arxivId}</a>
         </p>
         <h1>
           {title.slice(0, emphasis)} <em>{title.slice(emphasis + 1)}:</em>{' '}

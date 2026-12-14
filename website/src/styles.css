@@ -90,13 +90,10 @@ svg { display: block; width: 1.2em; height: 1.2em; flex-shrink: 0; }
   align-items: center;
 }
 .hero-copy { position: relative; z-index: 1; padding-block: clamp(44px, 4vw, 66px); }
-.metadata, .correspondence, .authors, .affiliation, .metadata a { display: flex; align-items: center; flex-wrap: wrap; }
+.metadata, .correspondence, .authors, .affiliation { display: flex; align-items: center; flex-wrap: wrap; }
 .metadata { gap: 16px; font: 15px/1.4 var(--mono); color: var(--muted); }
 .metadata a, .hero-copy sup { color: var(--mint); }
-.metadata a { gap: 6px; }
-.metadata svg { width: 15px; height: 15px; }
 .metadata::before { content: ""; width: 32px; height: 2px; background: var(--mint); }
-.metadata time { padding-left: 16px; border-left: 1px solid #455766; }
 .hero-copy a:hover { text-decoration: underline; text-underline-offset: 4px; }
 h1 {
   font: 700 clamp(35px, 4.2vw, 64px)/1.07 'Helvetica Neue', Arial, sans-serif;
@@ -277,7 +274,6 @@ h1 em { display: block; color: var(--mint); font-style: normal; }
   .resources img, .resources svg { width: 21px; height: 21px; }
   .chapter-list { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .metadata { font-size: 14px; gap: 10px; }
-  .metadata time { padding-left: 10px; }
   .authors { font-size: 16px; gap: 4px 16px; max-width: 23em; }
   .annotations text { font-size: 39px; }
 }

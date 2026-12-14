@@ -87,7 +87,6 @@ export const paper = {
   arxivId: '2608.00500',
   url: 'https://arxiv.org/abs/2608.00500',
   pdfUrl: 'https://arxiv.org/pdf/2608.00500',
-  venue: 'arXiv v3 · 1 October 2026',
 }
 
 export const repository = {
