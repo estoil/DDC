@@ -1,61 +1,50 @@
-# DDC project website
+# DDC research website
 
-Single-page research website for **Deployable Dynamic-CoM (DDC)** and its Unitree G1 real-robot demonstrations.
+This Vite and React site plays the approved Naomi film, compares eight policies to DDC on motion 8424 and shows 25 Unitree G1 trials. The page uses English throughout. The paper, author list, video markers and reported outcomes live in [project.ts](src/data/project.ts).
 
-## Environment
+## Run locally
 
-```powershell
-conda env create --prefix .\.conda --file environment.yml
-conda activate .\.conda
-npm install
-```
-
-If the environment already exists:
+With the existing Node environment and dependencies, run these commands in `website/`.
 
 ```powershell
-conda env update --prefix .\.conda --file environment.yml --prune
-conda activate .\.conda
+npm.cmd run dev
+npm.cmd run lint
+npm.cmd run build
+npm.cmd run preview -- --host 127.0.0.1
 ```
 
-## Prepare media
+The repository's [Pages workflow](../.github/workflows/deploy-pages.yml) builds `website/dist` from a clean checkout on changes to `website/` on main. The relative asset paths also support hosting beneath a repository subpath. No media generation is needed on the build server.
 
-Generate lightweight web assets from the original 4K footage:
+## Film delivery
+
+The site loads the film only on request. The tracked file `public/media/review/naomi-720p.mp4` and optional, ignored `src/media/naomi-4k.mp4` use the approved cuts in `../DDC-Research-Video/outputs/final/`. Both keep the original H.264 picture and AAC sound. The English WebVTT track contains all 47 cues and starts disabled. The chapter positions use zero-based frame numbers at 30 fps.
+
+The local build includes the 4K selector whenever the ignored MP4 is present. A clean checkout serves 720p. To enable an externally hosted 4K copy, set `VITE_FILM_4K_URL` to a direct video URL in the build environment before building. The hosting service should accept HTTP range requests. The original 4K file is about 304 MB.
+
+To rebuild both versions, the captions and preview images after a change to the approved cut, run the following commands. Omit `--local-4k` to prepare only the tracked media. If timing changes, update the chapter frames in [project.ts](src/data/project.ts) and the still times in [prepare_review.py](scripts/prepare_review.py).
 
 ```powershell
-python scripts\prepare_media.py
+$python = 'D:/miniconda/envs/ddc-manim/python.exe'
+$ffmpeg = 'D:/miniconda/envs/ddc-manim/Library/bin/ffmpeg.exe'
+& $python -B scripts/prepare_review.py --ffmpeg $ffmpeg --local-4k
 ```
 
-Use `--force` to rebuild existing outputs. The script:
+## Research material
 
-- transcodes the 120-second film to a streaming-friendly 960×720 H.264 file;
-- selects 25 balanced left/right DDC clips and creates grid/detail versions;
-- creates WebP posters for lazy loading;
-- copies the scalable method overview into the public bundle.
+- The title, abstract, setup, results and ablations follow the [local paper](../DDC-Research-Video/assets/references/2608.00500v3.pdf), especially §3 and Tables 2 and 3. The [observation terms](../DDC-Research-Video/assets/references/training/ddc_src/managers/observation/terms/wbt.py) separate the four deployed values from the critic's privileged state.
+- The capture-point slider models one horizontal axis at a constant height of 0.80 m. Its outline is schematic. The home page illustration is a pose made with the G1 MJCF and mass-weighted forward kinematics. It is independent of the measured policy results.
+- The simulation clips use the existing 50 fps files in `public/media/sim2sim`. They show one example each. The percentages cover the 90 held-out motions. Source credits follow the paper bibliography. The 25 hardware examples use the existing demo metadata, posters and HD clips.
 
-## Develop and verify
+The [hero](src/Hero.tsx) uses [G1 camera coordinates](src/data/g1.json) in a 1000 × 1000 SVG viewBox. The amber marker shows the mass-weighted whole-body CoM. The mint outline follows the convex hull of the left sole's MJCF contact points. Its leader ends at their mean. This is a geometric marker and does not measure center of pressure. The ground grid uses the same orthographic camera.
+
+To reproduce the illustration after changing the pose or camera, set `$ffmpeg` as above and update both the image and its projection data. Check the leaders and text for clearance in the new pose.
 
 ```powershell
-npm run dev
-npm run lint
-npm run build
-npm run preview
+$blender = 'C:/Program Files/Blender Foundation/Blender 4.5/blender.exe'
+$render = Join-Path $env:TEMP 'ddc-g1-web.png'
+& $blender -b --factory-startup -t 6 --python-exit-code 1 --python scripts/render_g1.py -- (Resolve-Path ../DDC-Research-Video) $render 1600
+& $ffmpeg -y -i $render -c:v libwebp -quality 93 -compression_level 6 public/media/g1.webp
+Copy-Item -LiteralPath ([IO.Path]::ChangeExtension($render, '.json')) -Destination src/data/g1.json
 ```
 
-## Publish
-
-The repository-level GitHub Actions workflow builds `website/` and deploys `website/dist` to GitHub Pages.
-
-1. Push website changes to `main`.
-2. In GitHub, open **Settings → Pages → Build and deployment → Source**.
-3. Select **GitHub Actions**.
-4. Wait for the **Deploy DDC website** workflow to complete.
-5. Open the Pages URL, expected for this repository as `https://estoil.github.io/DDC/`.
-
-Public links live in `src/data/project.ts` (`paper`, `repository`, `authors`).
-
-## Promotion checklist
-
-- Add the live website URL to the GitHub repository description.
-- Add the live website URL near the top of the DDC README.
-- Add the live website URL to the arXiv comments field if editable.
-- Share the website with short real-robot clips and direct links to paper/code/benchmark.
+To recompute the projection for the unchanged illustration without rendering an image, use `src/data/g1.json` as the Blender output path instead of `$render`.

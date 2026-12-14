@@ -1,0 +1,168 @@
+WEBVTT
+
+00:01.010 --> 00:03.540
+What does it take to balance on one leg?
+
+00:04.540 --> 00:06.170
+You lift one foot.
+
+00:06.230 --> 00:09.310
+For a moment, you feel perfectly still.
+
+00:09.380 --> 00:11.010
+Then you start to sway,
+
+00:11.010 --> 00:13.460
+and your ankle makes a tiny correction.
+
+00:13.890 --> 00:16.430
+Both robots follow the same motion.
+
+00:16.510 --> 00:19.500
+The one on the right puts a foot down
+to catch itself.
+
+00:19.570 --> 00:21.910
+DDC holds the pose.
+
+00:22.930 --> 00:24.860
+The moment you lift one foot,
+
+00:24.860 --> 00:27.840
+the other becomes your entire
+base of support.
+
+00:28.950 --> 00:31.050
+Lean forward and rock back,
+
+00:31.050 --> 00:34.290
+and your center of mass crosses
+the same point twice,
+
+00:34.290 --> 00:36.380
+going in opposite directions.
+
+00:36.920 --> 00:39.060
+The capture point accounts for this.
+
+00:39.060 --> 00:42.400
+It projects the center of mass
+in the direction of motion.
+
+00:42.990 --> 00:46.180
+The faster you move,
+the farther ahead it lies.
+
+00:46.840 --> 00:50.680
+Our sensors can't directly measure
+the base's linear velocity.
+
+00:50.730 --> 00:54.250
+But the foot and the center of mass
+share that same term.
+
+00:54.490 --> 00:57.080
+Subtract the two velocities,
+and it cancels.
+
+00:57.500 --> 01:02.670
+Joint encoders, an IMU, and a model
+give us the relative motion.
+
+01:02.950 --> 01:04.530
+The actor gets four numbers
+
+01:04.530 --> 01:07.220
+for the position and velocity
+of the center of mass
+
+01:07.220 --> 01:09.040
+relative to the support foot.
+
+01:09.120 --> 01:11.450
+Only the critic needs privileged data.
+
+01:12.160 --> 01:15.580
+We deploy the actor directly,
+without distillation.
+
+01:17.830 --> 01:21.560
+We drew on studies of how people
+keep their balance on one foot.
+
+01:21.790 --> 01:24.250
+How close is the capture point
+to the edge,
+
+01:24.250 --> 01:26.490
+and how much time is left to react?
+
+01:26.630 --> 01:30.090
+We reward a margin in both
+distance and time.
+
+01:31.530 --> 01:33.500
+We penalize jerky commands,
+
+01:33.500 --> 01:36.970
+and rapid changes cost most
+at the supporting ankle.
+
+01:38.110 --> 01:42.110
+Our benchmark uses nine hundred motions
+from the AMS dataset.
+
+01:42.290 --> 01:46.150
+We tested DDC alongside eight
+general motion trackers.
+
+01:46.270 --> 01:49.270
+For a perfect hold,
+the robot has to follow the pose
+
+01:49.270 --> 01:52.470
+without hopping, touching down,
+or falling.
+
+01:53.730 --> 01:58.980
+In simulation, DDC held eighty-nine
+of ninety unseen motions.
+
+01:59.040 --> 02:00.950
+The others often stayed upright,
+
+02:00.950 --> 02:03.300
+but none earned a perfect hold.
+
+02:04.330 --> 02:08.270
+With position alone, the success rate
+dropped to two thirds.
+
+02:08.380 --> 02:11.860
+Removing both inputs brought it down
+to fifty-six percent.
+
+02:12.040 --> 02:13.780
+With simulated sensor noise,
+
+02:13.780 --> 02:17.410
+removing both cost
+fifty-three percentage points.
+
+02:18.520 --> 02:22.070
+Here's DDC running on a real Unitree G1.
+
+02:22.260 --> 02:25.370
+It updates the joint targets
+fifty times a second.
+
+02:28.190 --> 02:32.570
+As the body leans, the ankle keeps
+adjusting over the planted foot.
+
+02:45.900 --> 02:47.960
+Measuring motion relative to the foot
+
+02:47.960 --> 02:50.890
+lets the robot sense when
+it's starting to tip.

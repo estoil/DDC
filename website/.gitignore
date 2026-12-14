@@ -3,3 +3,4 @@ dist/
 .conda/
 *.tsbuildinfo
 .DS_Store
+src/media/naomi-4k.mp4

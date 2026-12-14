@@ -48,44 +48,51 @@ export const demos: Demo[] = demoDetails.map(([title, detail], index) => {
   }
 })
 
-export const results = [
-  { value: '89 / 90', label: 'clean single-leg holds', note: '98.9% Perfect' },
-  { value: '0 / 90', label: 'for 8 SOTA generalists', note: 'on the same benchmark' },
-  { value: '−43.3 pt', label: 'without dynamic-CoM', note: '55.6% Perfect without CoM' },
-  { value: '61.8%', label: 'Perfect under observation noise', note: '10-seed noisy evaluation' },
-  { value: '3.9', label: 'mm/s support-foot slip', note: 'vs. 84–531 for baselines' },
+export const chapters = [
+  { id: 'balance', title: 'The challenge', frame: 0 },
+  { id: 'capture', title: 'Capture point', frame: 675 },
+  { id: 'policy', title: 'The DDC policy', frame: 1401 },
+  { id: 'rewards', title: 'Balance rewards', frame: 2303 },
+  { id: 'benchmark', title: 'Benchmark', frame: 2922 },
+  { id: 'hardware', title: 'Real-world tests', frame: 4135 },
+] as const
+
+// 与论文 v3 表 2 一致，录像只展示第 8424 号动作，百分比来自全部 90 个测试动作。
+export const baselines = [
+  { name: 'HoloMotion', file: 'HoloMotion', marginal: 75.6, source: 'Chen et al. (2026), HoloMotion-1', url: 'https://arxiv.org/abs/2605.15336' },
+  { name: 'SONIC', file: 'SONIC', marginal: 81.1, source: 'Luo et al. (2026), Science Robotics 11, eaed4592' },
+  { name: 'Humanoid-GPT', file: 'humanoid_gpt', marginal: 77.8, source: 'Qi et al. (2026), Humanoid Generative Pre-Training for Zero-Shot Motion Tracking, CVPR' },
+  { name: 'MOSAIC', file: 'MOSAIC', marginal: 66.7, source: 'Sun et al. (2026), MOSAIC', url: 'https://arxiv.org/abs/2602.08594' },
+  { name: 'ProtoMotions', file: 'protomotions', marginal: 51.1, source: 'Tessler et al. (2025), ProtoMotions3', url: 'https://github.com/NVlabs/ProtoMotions' },
+  { name: 'TWIST', file: 'TWIST', marginal: 47.8, source: 'Ze et al. (2025), TWIST, CoRL' },
+  { name: 'GMT', file: 'GMT', marginal: 18.9, source: 'Chen et al. (2025), GMT', url: 'https://arxiv.org/abs/2506.14770' },
+  { name: 'OmniXtreme', file: 'OmniXtreme', marginal: 5.6, source: 'Wang et al. (2026), OmniXtreme, RSS' },
 ]
 
 export const ablations = [
   { label: 'Full DDC', clean: 98.9, noisy: 61.8 },
-  { label: 'w/o future-reference observation', clean: 93.3, noisy: 57.3 },
-  { label: 'w/o ankle action-rate penalty', clean: 86.7, noisy: 47.7 },
-  { label: 'w/o knee action-rate penalty', clean: 85.6, noisy: 44.0 },
-  { label: 'w/o polygon penalty', clean: 83.3, noisy: 51.0 },
-  { label: 'w/o jerk penalty', clean: 82.2, noisy: 48.1 },
-  { label: 'w/o TTB penalty', clean: 73.3, noisy: 43.8 },
-  { label: 'dynamic → static-CoM observation', clean: 66.7, noisy: 29.1 },
-  { label: 'w/o CoM observation', clean: 55.6, noisy: 8.6 },
+  { label: 'No future-reference observation', clean: 93.3, noisy: 57.3 },
+  { label: 'No ankle action-rate penalty', clean: 86.7, noisy: 47.7 },
+  { label: 'No knee action-rate penalty', clean: 85.6, noisy: 44.0 },
+  { label: 'No margin-of-stability penalty', clean: 83.3, noisy: 51.0 },
+  { label: 'No jerk penalty', clean: 82.2, noisy: 48.1 },
+  { label: 'No TTB penalty', clean: 73.3, noisy: 43.8 },
+  { label: 'Position only (static CoM)', clean: 66.7, noisy: 29.1 },
+  { label: 'No CoM observation', clean: 55.6, noisy: 8.6 },
 ] as const
-
-export type ResourceLink = {
-  label: string
-  href: string
-  subtitle: string
-}
 
 export const paper = {
   title:
-    'A Change of Frame Makes Balance Observable: Distillation-Free Humanoid Single-Leg Stance',
+    'A Change of Frame Makes the Capture Point Proprioceptive: Distillation-Free Humanoid Single-Leg Balance',
   arxivId: '2608.00500',
   url: 'https://arxiv.org/abs/2608.00500',
   pdfUrl: 'https://arxiv.org/pdf/2608.00500',
-  venue: 'arXiv preprint · 2026',
+  venue: 'arXiv v3 · 1 October 2026',
 }
 
 export const repository = {
-  url: 'https://github.com/zhouyikaiii/FDDC',
-  benchmarkUrl: 'https://github.com/zhouyikaiii/FDDC/tree/main/eval',
+  url: 'https://github.com/zhouyikaiii/DDC',
+  benchmarkUrl: 'https://github.com/zhouyikaiii/DDC/tree/main/eval',
 }
 
 export const authors = [
@@ -98,8 +105,10 @@ export const authors = [
   'Wenxin Li',
 ]
 
-export const links: ResourceLink[] = [
-  { label: 'Paper', href: paper.url, subtitle: `arXiv:${paper.arxivId}` },
-  { label: 'Code', href: repository.url, subtitle: 'GitHub · full stack' },
-  { label: 'Benchmark', href: repository.benchmarkUrl, subtitle: 'MuJoCo sim2sim harness' },
-]
+export const citation = `@article{zhou2026ddc,
+  title = {${paper.title}},
+  author = {${authors.join(' and ')}},
+  journal = {arXiv preprint arXiv:${paper.arxivId}},
+  year = {2026},
+  url = {${paper.url}}
+}`
