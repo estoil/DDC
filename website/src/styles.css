@@ -34,18 +34,18 @@ svg { display: block; width: 1.2em; height: 1.2em; flex-shrink: 0; }
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(20px);
 }
-.header-inner, .identity, .brand, .resources, .resources > *, .button, .link, .chapter-heading, .watch, .citation-heading, footer {
+.header-inner, .brand, .resources, .resources > *, .button, .link, .chapter-heading, .watch, .citation-heading, footer {
   display: flex;
   align-items: center;
 }
 .header-inner, .chapter-heading, .citation-heading { justify-content: space-between; }
 .header-inner { height: var(--header); }
-.identity { gap: 18px; }
-.affiliation { width: 48px; border-radius: 50%; }
 .brand { font: 750 28px/1 'Helvetica Neue', Arial, sans-serif; letter-spacing: -.045em; }
-.brand::before { content: ""; width: 1px; height: 1.05em; margin-right: 18px; background: #435464; }
+.brand img { margin-right: 8px; }
 .brand span {
-  margin-left: 16px;
+  margin-left: 19px;
+  padding-left: 19px;
+  border-left: 1px solid #3c4c59;
   font: 400 16px/1.3 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   letter-spacing: 0;
   color: var(--muted);
@@ -110,8 +110,10 @@ h1 em {
   line-height: 1.16;
   letter-spacing: -.035em;
 }
+.byline { display: flex; align-items: center; gap: clamp(16px, 1.5vw, 24px); }
+.affiliation { flex: 0 0 clamp(54px, 4.35vw, 66px); border-radius: 50%; }
 .authors {
-  gap: 6px 1.15em;
+  gap: 6px 1em;
   max-width: 28em;
   font-size: clamp(18px, 1.43vw, 22px);
   line-height: 1.45;
@@ -212,7 +214,6 @@ h1 em {
 @media (min-width: 1101px) and (min-aspect-ratio: 5/3) and (max-height: 900px) {
   :root { --header: 66px; }
   h1 { font-size: min(4vw, 60px); margin: 16px 0 22px; }
-  .affiliation { width: 42px; }
   .annotations text { font-size: 34px; }
   .chapters { padding-block: 14px 24px; }
   .chapter-list { margin-top: 12px; }
@@ -237,20 +238,18 @@ h1 em {
 }
 @media (max-width: 760px) {
   :root { --header: 64px; }
-  .identity { gap: 11px; }
-  .affiliation { width: 40px; }
   .brand { font-size: 24px; }
-  .brand::before { margin-right: 11px; }
+  .brand img { width: 32px; margin-right: 5px; }
   .resources { gap: 5px; }
   .resources > * { font-size: 15px; gap: 6px; padding-inline: 9px; min-height: 40px; }
   .resources img, .resources svg { width: 19px; height: 19px; }
   .hero { background: radial-gradient(ellipse 76% 42% at 50% 78%, #1a3e4f, #102332 53%, transparent); }
   .hero-inner { display: flex; flex-direction: column; }
   .hero-copy { padding: 36px 0 0; text-align: center; width: 100%; }
-  .authors, .correspondence, .metadata { justify-content: center; margin-inline: auto; }
+  .byline, .correspondence, .metadata { justify-content: center; }
   .metadata::before { display: none; }
   h1 { font-size: clamp(26px, 7.6vw, 46px); line-height: 1.08; margin: 18px 0 22px; }
-  .authors { font-size: 17px; gap: 5px 16px; }
+  .authors { gap: 5px 16px; max-width: 26em; }
   .correspondence { margin-top: 12px; gap: 1px 14px; }
   .robot { width: min(100%, 450px); margin: 6px auto 10px; }
   .chapters { padding: 22px 0 32px; }
@@ -268,7 +267,9 @@ h1 em {
   .resources img, .resources svg { width: 21px; height: 21px; }
   .chapter-list { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .metadata { font-size: 14px; gap: 10px; }
-  .authors { font-size: 16px; gap: 4px 16px; max-width: 23em; }
+  .byline { gap: 4.5vw; }
+  .affiliation { flex-basis: clamp(44px, 13.5vw, 55px); }
+  .authors { font-size: clamp(14px, 4.2vw, 16px); gap: 4px .9em; max-width: 17.25em; }
   .annotations text { font-size: 39px; }
 }
 @media (max-width: 420px) {
@@ -278,15 +279,11 @@ h1 em {
   .chapter-time { font-size: 13px; }
 }
 @media (max-width: 380px) {
-  .identity { gap: 8px; }
-  .affiliation { width: 36px; }
   .brand { font-size: 20px; }
-  .brand::before { margin-right: 8px; }
   .resources { gap: clamp(2px, 10vw - 30px, 8px); }
 }
 @media (max-width: 355px) {
   .metadata { font-size: 13px; }
-  .authors { font-size: 15px; }
   .annotations text { font-size: 41px; }
   .chapter-list button { grid-template-columns: 1fr; row-gap: 4px; }
   .chapter-thumb { margin-bottom: 4px; }
