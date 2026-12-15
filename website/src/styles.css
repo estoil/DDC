@@ -159,6 +159,11 @@ h1 em {
 
 .chapters { border-block: 1px solid var(--line); padding: 26px 0 38px; }
 .chapter-heading h2 { font-size: 28px; letter-spacing: -.035em; }
+.film-actions, .youtube-link { display: flex; align-items: center; }
+.film-actions { gap: 24px; }
+.youtube-link { gap: 7px; min-height: 40px; font-weight: 600; }
+.youtube-link svg:last-child { width: .9em; height: .9em; }
+.youtube-link:hover { color: var(--mint); }
 .watch { color: var(--mint); gap: 9px; font-size: 17px; min-height: 44px; font-weight: 600; }
 .watch span { font: 15px var(--mono); color: var(--muted); margin-left: 4px; }
 .watch:hover { color: #afffee; }
@@ -259,6 +264,10 @@ h1 em {
   .chapter-list { margin-top: 15px; gap: 20px 12px; }
 }
 @media (max-width: 580px) {
+  .chapter-heading { flex-wrap: wrap; gap: 5px; }
+  .film-actions { width: 100%; justify-content: space-between; gap: 8px; }
+  .youtube-link { font-size: 15px; gap: 5px; }
+  .chapters .chapter-list { margin-top: 8px; }
   .wrap { width: 92%; }
   .resources { gap: clamp(10px, 3.8vw, 22px); }
   .resources > * { flex-direction: column; justify-content: center; gap: 3px; min-height: 50px; min-width: 44px; padding: 0; font-size: 13px; }

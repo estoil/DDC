@@ -17,6 +17,8 @@ The repository's [Pages workflow](../.github/workflows/deploy-pages.yml) builds 
 
 ## Film delivery
 
+The header Video button loads the YouTube embed on demand. The YouTube link beside the chapters opens the original upload in a new tab. Play full video, the six chapter thumbnails and the Site player button in the dialog use the site's own video with English captions. Update `youtubeId` in [project.ts](src/data/project.ts) when replacing the upload.
+
 The site loads the film only on request. The tracked file `public/media/review/naomi-720p.mp4` and optional, ignored `src/media/naomi-4k.mp4` use the approved cuts in `../DDC-Research-Video/outputs/final/`. Both keep the original H.264 picture and AAC sound. The English WebVTT track contains all 47 cues and starts disabled. The chapter positions use zero-based frame numbers at 30 fps.
 
 The local build includes the 4K selector whenever the ignored MP4 is present. A clean checkout serves 720p. To enable an externally hosted 4K copy, set `VITE_FILM_4K_URL` to a direct video URL in the build environment before building. The hosting service should accept HTTP range requests. The original 4K file is about 304 MB.

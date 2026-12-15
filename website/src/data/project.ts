@@ -48,6 +48,8 @@ export const demos: Demo[] = demoDetails.map(([title, detail], index) => {
   }
 })
 
+export const youtubeId = 'aBqXz61twVg'
+
 export const chapters = [
   { id: 'balance', title: 'The challenge', frame: 0 },
   { id: 'capture', title: 'Capture point', frame: 675 },

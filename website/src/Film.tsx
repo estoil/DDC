@@ -1,12 +1,13 @@
 /// <reference types="vite/client" />
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { chapters } from './data/project'
+import { chapters, youtubeId } from './data/project'
 import { Icon } from './Icon'
 
 // 本地构建可选带上母版。静态站点仅在配置托管地址后才显示 4K。
 const localFilms = import.meta.glob<string>('./media/*.mp4', { eager: true, query: '?url', import: 'default' })
 const masterUrl = import.meta.env.VITE_FILM_4K_URL || localFilms['./media/naomi-4k.mp4']
 const webUrl = './media/review/naomi-720p.mp4'
+const youtubeUrl = `https://youtu.be/${youtubeId}`
 
 function timecode(frame: number) {
   const seconds = Math.floor(frame / 30)
@@ -17,7 +18,12 @@ export function ChapterStrip({ onPlay }: { onPlay: (frame: number) => void }) {
   return <section className="chapters wrap" aria-labelledby="chapters-heading">
     <div className="chapter-heading">
       <h2 id="chapters-heading">Video chapters</h2>
-      <button className="watch" onClick={() => onPlay(0)} aria-haspopup="dialog"><Icon name="play" />Play full video <span>02:52</span></button>
+      <div className="film-actions">
+        <a href={youtubeUrl} target="_blank" rel="noopener noreferrer" className="youtube-link">
+          <Icon name="video" />YouTube<Icon name="arrow" />
+        </a>
+        <button className="watch" onClick={() => onPlay(0)} aria-haspopup="dialog"><Icon name="play" />Play full video <span>02:52</span></button>
+      </div>
     </div>
     <div className="chapter-list">
       {chapters.map(({ title, frame, id }) =>
@@ -61,6 +67,22 @@ export function MediaDialog({ title, tools, children, onClose }: DialogProps) {
       {children}
     </div>
   </dialog>
+}
+
+export function YouTubeFilm({ onSwitch, onClose }: { onSwitch: () => void; onClose: () => void }) {
+  const controls = <>
+    <a href={youtubeUrl} target="_blank" rel="noopener noreferrer" className="youtube-link">
+      YouTube<Icon name="arrow" />
+    </a>
+    <button className="site-player" onClick={onSwitch}>Site player</button>
+  </>
+
+  return <MediaDialog title="DDC" tools={controls} onClose={onClose}>
+    <iframe title="DDC research video on YouTube"
+      src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&playsinline=1`}
+      referrerPolicy="strict-origin-when-cross-origin"
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
+  </MediaDialog>
 }
 
 export function Film({ frame, onClose }: { frame: number; onClose: () => void }) {

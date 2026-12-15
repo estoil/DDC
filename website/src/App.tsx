@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { citation, demos } from './data/project'
 import { Header, Hero } from './Hero'
-import { ChapterStrip, Film, MediaDialog } from './Film'
+import { ChapterStrip, Film, MediaDialog, YouTubeFilm } from './Film'
 import { Method } from './Method'
 import { Benchmark } from './Comparison'
 import { Icon } from './Icon'
@@ -126,13 +126,13 @@ function BibTeX() {
 }
 
 export default function App() {
-  const [startFrame, setStartFrame] = useState<number | null>(null)
+  const [playback, setPlayback] = useState<'youtube' | number | null>(null)
 
   return <div id="top">
-    <Header onWatch={() => setStartFrame(0)} />
+    <Header onWatch={() => setPlayback('youtube')} />
     <main>
       <Hero />
-      <ChapterStrip onPlay={setStartFrame} />
+      <ChapterStrip onPlay={setPlayback} />
       <Abstract />
       <Method />
       <Benchmark />
@@ -143,6 +143,7 @@ export default function App() {
       <span>DDC</span>
       <a className="link" href="#top">Back to top <Icon name="up" /></a>
     </footer>
-    {startFrame !== null && <Film frame={startFrame} onClose={() => setStartFrame(null)} />}
+    {playback === 'youtube' && <YouTubeFilm onSwitch={() => setPlayback(0)} onClose={() => setPlayback(null)} />}
+    {typeof playback === 'number' && <Film frame={playback} onClose={() => setPlayback(null)} />}
   </div>
 }
