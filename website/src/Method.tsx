@@ -28,7 +28,7 @@ function CapturePoint() {
       <input type="range" min="-.45" max=".45" step=".01" value={speed}
         onChange={event => setSpeed(Number(event.target.value))} />
     </label>
-    <p>Move the slider to see how velocity shifts the capture point. The outline shows a simplified support area.</p>
+    <p>Move the slider to shift the capture point (diamond) while the CoM stays fixed. The outline shows the support area of a stationary foot.</p>
   </figure>
 }
 
@@ -36,12 +36,17 @@ export function Method() {
   return <section className="wrap section two-col" id="method">
     <div>
       <h2>Method</h2>
-      <p>At the same position, a robot can be tipping forward or backward.
-        The capture point (xCoM) projects the center of mass (CoM) in the direction of motion.</p>
-      <p>The CoM and support foot share the same base velocity. Subtracting their velocities cancels that
-        unmeasured term. DDC uses a robot model, joint encoders and an IMU to compute four inputs for the actor.
-        Two describe horizontal position relative to the foot, and two describe relative velocity.</p>
-      <p>During asymmetric FastSAC training, only the critic gets privileged state. The actor runs directly on the robot without distillation.</p>
+      <p>When the center of mass (CoM) is above the edge of the foot, direction matters.
+        A slow inward sway brings the capture point (xCoM) over the foot. An outward sway takes it beyond the edge.</p>
+      <p>DDC estimates the CoM by weighting each link’s origin by its mass. Computing its velocity relative
+        to the support foot cancels the unknown base linear velocity. With joint encoders, an IMU and the robot
+        model, the actor gets <strong>four values</strong> for relative position and velocity in the horizontal plane.
+        At a given height, these determine the estimated capture point while the foot stays still.</p>
+      <p>The actor also sees five future frames of the reference motion. During asymmetric FastSAC training,
+        only the critic receives privileged inputs, including the capture point computed from the true CoM.
+        The trained actor runs unchanged on the robot without distillation.</p>
+      <p>Two penalties measure how close the capture point is to the support boundary and how soon it could
+        reach it. The other two penalize rapid changes in stance-leg commands, especially at the ankle, and action jerk.</p>
       <a className="link" href="./media/figures/ddc-overview.png" target="_blank" rel="noreferrer">View the training diagram <Icon name="arrow" /></a>
     </div>
     <CapturePoint />

@@ -54,10 +54,10 @@ export const chapters = [
   { id: 'policy', title: 'The DDC policy', frame: 1401 },
   { id: 'rewards', title: 'Balance rewards', frame: 2303 },
   { id: 'benchmark', title: 'Benchmark', frame: 2922 },
-  { id: 'hardware', title: 'Real-world tests', frame: 4135 },
+  { id: 'hardware', title: 'Unitree G1', frame: 4135 },
 ] as const
 
-// 与论文 v3 表 2 一致，录像只展示第 8424 号动作，百分比来自全部 90 个测试动作。
+// 论文表 3 的百分比来自全部 90 个测试动作，录像只展示动作 8424。
 export const baselines = [
   { name: 'HoloMotion', file: 'HoloMotion', marginal: 75.6, source: 'Chen et al. (2026), HoloMotion-1', url: 'https://arxiv.org/abs/2605.15336' },
   { name: 'SONIC', file: 'SONIC', marginal: 81.1, source: 'Luo et al. (2026), Science Robotics 11, eaed4592' },
@@ -69,21 +69,21 @@ export const baselines = [
   { name: 'OmniXtreme', file: 'OmniXtreme', marginal: 5.6, source: 'Wang et al. (2026), OmniXtreme, RSS' },
 ]
 
+// 表 4 的两列 Mean 均跨训练种子 42–44 取均值。视频展示的是种子 42。
 export const ablations = [
-  { label: 'Full DDC', clean: 98.9, noisy: 61.8 },
-  { label: 'No future-reference observation', clean: 93.3, noisy: 57.3 },
-  { label: 'No ankle action-rate penalty', clean: 86.7, noisy: 47.7 },
-  { label: 'No knee action-rate penalty', clean: 85.6, noisy: 44.0 },
-  { label: 'No margin-of-stability penalty', clean: 83.3, noisy: 51.0 },
-  { label: 'No jerk penalty', clean: 82.2, noisy: 48.1 },
-  { label: 'No TTB penalty', clean: 73.3, noisy: 43.8 },
-  { label: 'Position only (static CoM)', clean: 66.7, noisy: 29.1 },
-  { label: 'No CoM observation', clean: 55.6, noisy: 8.6 },
+  { label: 'Full DDC', clean: 96.3, noisy: 61.0 },
+  { label: 'No future reference', clean: 91.9, noisy: 55.1 },
+  { label: 'No ankle action-rate penalty', clean: 87.0, noisy: 51.1 },
+  { label: 'No knee action-rate penalty', clean: 86.3, noisy: 47.1 },
+  { label: 'No margin-of-stability penalty', clean: 88.5, noisy: 54.6 },
+  { label: 'No action jerk penalty', clean: 88.1, noisy: 50.3 },
+  { label: 'No time-to-boundary penalty', clean: 81.5, noisy: 45.7 },
+  { label: 'CoM position only', clean: 70.7, noisy: 27.0 },
+  { label: 'No CoM observation', clean: 55.6, noisy: 9.9 },
 ] as const
 
 export const paper = {
-  title:
-    'A Change of Frame Makes the Capture Point Proprioceptive: Distillation-Free Humanoid Single-Leg Balance',
+  title: 'Proprioceptive Capture Points for Humanoid Single-Leg Balance',
   arxivId: '2608.00500',
   url: 'https://arxiv.org/abs/2608.00500',
   pdfUrl: 'https://arxiv.org/pdf/2608.00500',

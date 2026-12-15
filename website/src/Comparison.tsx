@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ablations, baselines, paper, repository } from './data/project'
+import { ablations, baselines, repository } from './data/project'
 import { Icon } from './Icon'
 
 function ComparisonPlayer({ baseline }: { baseline: typeof baselines[number] }) {
@@ -95,7 +95,7 @@ function ComparisonPlayer({ baseline }: { baseline: typeof baselines[number] }) 
       <output>{time.toFixed(2)} / {duration.toFixed(2)} s</output>
     </div>
     {error && <p role="alert">Unable to play this pair. Please retry.</p>}
-    <p className="source">MuJoCo · Motion 8424 · 50 FPS. The rates above cover all 90 test motions.
+    <p className="source">MuJoCo · Motion 8424 · 50 FPS. The percentages cover all 90 test motions.
       {' '}{baseline.url
         ? <a href={baseline.url} target="_blank" rel="noreferrer">{baseline.source} ↗</a>
         : baseline.source}
@@ -110,22 +110,25 @@ function Ablations() {
   return <section id="ablations" className="ablation two-col">
     <div>
       <h3>Ablation study</h3>
-      <p>{clean
-        ? 'DDC achieves a Perfect hold rate of 98.9%. Keeping only relative CoM position reduces the rate to 66.7%. Removing both position and velocity reduces it to 55.6%.'
-        : 'With noisy observations, DDC achieves a Perfect hold rate of 61.8%. Using only relative CoM position reduces it to 29.1%. Removing both position and velocity reduces it to 8.6%.'}</p>
+      <p>We selected each checkpoint on the validation set. The chart averages three training seeds (42–44).
+        The video reports results for seed 42.</p>
+      <p aria-live="polite">{clean
+        ? 'Without added noise, DDC averages 96.3% Perfect holds. Keeping only relative CoM position lowers the rate to 70.7%. Removing both position and velocity lowers it to 55.6%.'
+        : 'With simulated sensor noise, DDC averages 61.0% Perfect holds. Keeping only relative CoM position lowers the rate to 27.0%. Removing both position and velocity lowers it to 9.9%.'}</p>
+      <p>Both variants keep the capture-point rewards. Of the reward terms, the time-to-boundary penalty
+        contributes the most. Removing it costs {clean ? '14.8' : '15.3'} percentage points.</p>
       <div className="options" role="group" aria-label="Ablation condition">
         <button aria-pressed={clean} onClick={() => setMode('clean')}>Clean</button>
         <button aria-pressed={!clean} onClick={() => setMode('noisy')}>Noisy</button>
       </div>
     </div>
     <div className="chart">
-      <p className="chart-caption">Perfect hold rate · {clean ? '1 run' : '10 seeds'}</p>
+      <p className="chart-caption">Mean Perfect hold rate · {clean ? '1 run per motion' : '10 noise seeds per motion'}</p>
       {ablations.map(({ label, ...values }) =>
         <div className="bar" key={label}>
           {label}<span><i style={{ width: values[mode] + '%' }} /></span>
           <strong>{values[mode].toFixed(1)}%</strong>
         </div>)}
-      <a className="source" href={paper.pdfUrl + '#page=8'} target="_blank" rel="noreferrer">Table 3 · Ablation results ↗</a>
     </div>
   </section>
 }
@@ -137,8 +140,9 @@ export function Benchmark() {
     <div className="wrap section">
       <h2>Simulation benchmark</h2>
       <div className="benchmark-intro">
-        <p>A Perfect hold requires the robot to follow the pose without hopping, touching down or falling.
-          DDC achieved this on <strong>89 of 90</strong> held-out motions. None of the eight generalist policies achieved a Perfect hold.</p>
+        <p>We trained DDC on 720 motions and tested it on 90 unseen motions in MuJoCo without added noise.
+          The deployed checkpoint achieved a Perfect hold on <strong>89 of 90</strong> motions.
+          Each of the eight general-purpose motion trackers scored <strong>0 of 90</strong> when evaluated zero-shot.</p>
         <a className="link" href={repository.benchmarkUrl} target="_blank" rel="noreferrer">Benchmark code <Icon name="arrow" /></a>
       </div>
       <div className="policies">
@@ -152,11 +156,15 @@ export function Benchmark() {
       <ComparisonPlayer key={selected.file} baseline={selected} />
       <details className="protocol">
         <summary>Evaluation protocol <Icon name="down" /></summary>
-        <p>We split 900 AMS motions across nine pose classes into 720 training, 90 validation and 90 test motions.
-          Each policy runs in the same MuJoCo G1 environment. Marginal means the robot stays upright but breaks
-          the hold criteria. The clean comparison uses no observation noise. Noisy ablations perturb the observations
-          and score the true robot state.</p>
-        <a className="link" href={paper.pdfUrl + '#page=6'} target="_blank" rel="noreferrer">Benchmark protocol and Table 2 <Icon name="arrow" /></a>
+        <p>We grouped 900 motions from the AMS dataset into nine classes by squat depth and swing-foot height.
+          We balanced the 720 training, 90 validation and 90 test motions across classes and support legs.</p>
+        <p>For a <strong>Perfect</strong> hold, the robot must stay upright without hopping throughout the clip.
+          During the scored single-support interval, the swing foot must stay off the ground and the mean tracking
+          error across 12 keypoints must stay within 0.5 m. A trial is <strong>Marginal</strong> if the robot
+          stays upright but misses a hold criterion. A fall counts as a <strong>Failure</strong>.</p>
+        <p>We scored all policies on the same motions using the simulator’s true robot state.
+          Four baselines ran in their own MuJoCo setups and four used the DDC model of the G1.
+          In the noisy tests, we perturbed the observations while keeping the scoring rules fixed.</p>
       </details>
       <Ablations />
     </div>

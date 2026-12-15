@@ -31,7 +31,8 @@ $ffmpeg = 'D:/miniconda/envs/ddc-manim/Library/bin/ffmpeg.exe'
 
 ## Research material
 
-- The title, abstract, setup, results and ablations follow the [local paper](../DDC-Research-Video/assets/references/2608.00500v3.pdf), especially §3 and Tables 2 and 3. The [observation terms](../DDC-Research-Video/assets/references/training/ddc_src/managers/observation/terms/wbt.py) separate the four deployed values from the critic's privileged state.
+- The website follows the manuscript *Proprioceptive Capture Points for Humanoid Single-Leg Balance*. The Paper button and arXiv identifier link to the public preprint. The manuscript can differ from the posted version.
+- Section 3 and Appendix B distinguish the actor’s four support-relative inputs from the critic’s privileged capture point. Table 3 reports the deployed checkpoint on 90 test motions. Table 4 reports means over training seeds 42–44, while the video illustrates seed 42. Section 5.4 reports 90 visually scored hardware trials separately from the 25 demonstration clips.
 - The capture-point slider models one horizontal axis at a constant height of 0.80 m. Its outline is schematic. The home page illustration is a pose made with the G1 MJCF and mass-weighted forward kinematics. It is independent of the measured policy results.
 - The simulation clips use the existing 50 fps files in `public/media/sim2sim`. They show one example each. The percentages cover the 90 held-out motions. Source credits follow the paper bibliography. The 25 hardware examples use the existing demo metadata, posters and HD clips.
 

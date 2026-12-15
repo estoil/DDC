@@ -79,7 +79,6 @@ details[open] summary svg, .show-more[aria-expanded=true] svg { transform: rotat
 .bar strong { font-family: var(--mono); text-align: right; }
 .bar:first-of-type { color: var(--mint); }
 .bar:first-of-type i { background: currentColor; }
-.chart .source { display: block; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
 
 .demos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 26px; }
 .demos button { overflow: hidden; background: #111f2c; border: 1px solid var(--line); border-radius: 10px; }

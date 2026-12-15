@@ -78,8 +78,7 @@ function Robot() {
 }
 
 export function Hero() {
-  const [title, subtitle] = paper.title.split(': ')
-  const emphasis = title.lastIndexOf(' ')
+  const [topic, task] = paper.title.split(' for ')
 
   return <section className="hero" id="publication">
     <div className="wrap hero-inner">
@@ -87,10 +86,7 @@ export function Hero() {
         <p className="metadata">
           <a href={paper.url} target="_blank" rel="noreferrer">arXiv:{paper.arxivId}</a>
         </p>
-        <h1>
-          {title.slice(0, emphasis)} <em>{title.slice(emphasis + 1)}:</em>{' '}
-          <span className="subtitle">{subtitle}</span>
-        </h1>
+        <h1>{topic} <em>for {task}</em></h1>
         <div className="authors">
           {authors.slice(0, -2).map(name => <span key={name}>{name}</span>)}
           <span className="corresponding-authors">

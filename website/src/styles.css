@@ -101,15 +101,14 @@ h1 {
   margin: 22px 0 30px;
   text-wrap: balance;
 }
-h1 em { display: block; color: var(--mint); font-style: normal; }
-.subtitle {
+h1 em {
   display: block;
-  margin-top: 18px;
-  color: #d7e5f1;
-  font-size: .438em;
-  line-height: 1.25;
-  font-weight: 400;
-  letter-spacing: -.02em;
+  margin-top: .18em;
+  color: var(--mint);
+  font-style: normal;
+  font-size: .68em;
+  line-height: 1.16;
+  letter-spacing: -.035em;
 }
 .authors {
   gap: 6px 1.15em;
@@ -215,7 +214,6 @@ h1 em { display: block; color: var(--mint); font-style: normal; }
 @media (min-width: 1101px) and (min-aspect-ratio: 5/3) and (max-height: 900px) {
   :root { --header: 66px; }
   h1 { font-size: min(4vw, 60px); margin: 16px 0 22px; }
-  .subtitle { margin-top: 13px; }
   .affiliation { margin-top: 13px; }
   .correspondence { margin-top: 6px; }
   .annotations text { font-size: 34px; }
@@ -230,7 +228,6 @@ h1 em { display: block; color: var(--mint); font-style: normal; }
   .wrap { width: 90%; }
   .chapter-list { grid-template-columns: repeat(3, 1fr); gap: 24px 18px; }
   .correspondence { font-size: 14px; gap: 5px 12px; }
-  .subtitle { font-size: 21px; }
   .annotations text { font-size: 36px; }
   .resources > * { padding-inline: 13px; }
 }
@@ -254,7 +251,6 @@ h1 em { display: block; color: var(--mint); font-style: normal; }
   .authors, .correspondence, .affiliation, .metadata { justify-content: center; margin-inline: auto; }
   .metadata::before { display: none; }
   h1 { font-size: clamp(26px, 7.6vw, 46px); line-height: 1.08; margin: 18px 0 22px; }
-  .subtitle { font-size: clamp(18px, 4.75vw, 23px); margin-top: 13px; }
   .authors { font-size: 17px; gap: 5px 16px; }
   .affiliation { font-size: 17px; margin-top: 13px; }
   .correspondence { margin-top: 7px; gap: 1px 14px; }

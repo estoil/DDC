@@ -30,8 +30,11 @@ function Demonstrations() {
   }, [active, changeDemo])
 
   return <section className="wrap section" id="videos">
-    <h2>Real-world experiments</h2>
-    <p>On the Unitree G1, DDC updates joint targets at 50 Hz. These 25 trials show the robot balancing on either foot.</p>
+    <h2>Real-robot deployment</h2>
+    <p>We ran the same DDC checkpoint on a Unitree G1 at 50 Hz. We tested each of the 90 held-out motions
+      once and scored each trial by visual inspection. The robot achieved <strong>31 clean holds (34.4%)</strong>,
+      stayed upright without a clean hold in 46 trials (51.1%) and fell in 13 (14.4%).</p>
+    <p>The {demos.length} clips below illustrate both left and right support.</p>
     <div className="options" role="group" aria-label="Support foot">
       {['All', 'Left support', 'Right support'].map(option =>
         <button key={option} aria-pressed={filter === option} onClick={() => {
@@ -49,10 +52,10 @@ function Demonstrations() {
     <button className="button show-more" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
       {expanded ? 'Show fewer' : `Show all ${matches.length} clips`}<Icon name="down" />
     </button>
-    {active && <MediaDialog title={`Trial ${active.id} · ${active.title}`} onClose={() => setSelected(null)}
+    {active && <MediaDialog title={`Clip ${active.id} · ${active.title}`} onClose={() => setSelected(null)}
       tools={<div className="demo-navigation">
-        <button className="icon-button" aria-label="Previous trial" onClick={() => changeDemo(-1)}><Icon name="prev" /></button>
-        <button className="icon-button" aria-label="Next trial" onClick={() => changeDemo(1)}><Icon name="next" /></button>
+        <button className="icon-button" aria-label="Previous clip" onClick={() => changeDemo(-1)}><Icon name="prev" /></button>
+        <button className="icon-button" aria-label="Next clip" onClick={() => changeDemo(1)}><Icon name="next" /></button>
       </div>}>
       <video key={active.id} src={active.videoHd} poster={active.poster} autoPlay playsInline controls />
     </MediaDialog>}
@@ -71,21 +74,22 @@ function Abstract() {
     </div>
     <div className="abstract-text">
       <p>Unified humanoid policies track agile whole-body motion, yet few can hold a clean single-leg stance.
-        On the single-leg balance benchmark introduced here, eight released state-of-the-art general policies
-        hold a clean stance on none of 90 held-out motions. They stay upright only by hopping or re-planting a foot,
-        recovering from imbalance rather than preventing it.</p>
-      <p>Prevention needs the capture point, the center of mass (CoM) extrapolated by its velocity. That velocity contains the base
-        linear velocity, which no on-board sensor measures, so the capture point has been confined to rewards and privileged
-        critics and has reached hardware only through teacher–student distillation. A change of frame removes the obstacle.
-        Expressed relative to the support foot, the base velocity cancels identically, leaving a capture-point state
-        reconstructible from joint encoders and an inertial measurement unit alone.</p>
-      <p>We place this support-relative dynamic-CoM observation directly in the deployed actor and pair it with a reward
-        library translated term by term from human postural control. Trained with asymmetric FastSAC and no distillation,
-        the resulting policy, DDC, holds clean single-leg balance on <strong>89 of 90 held-out motions</strong> across nine pose classes and
-        runs directly on a Unitree G1. Removing the observation alone costs 43 points, and 53 under deployment noise.</p>
-      <p>We release the policy, the data, and a method-agnostic MuJoCo benchmark for humanoid single-leg balance, which
-        scores released policies on the same held-out motions. Together these turn single-leg balance from a per-task
-        demonstration into a capability the field can measure and build into general policies.</p>
+        On a new single-leg balance benchmark, eight released general policies evaluated zero-shot hold a clean
+        stance on none of 90 held-out motions. Even the strongest stay upright only by hopping or re-planting a foot
+        to recover from imbalance.</p>
+      <p>Preventing imbalance requires the capture point, the center of mass (CoM) extrapolated by its velocity.
+        That velocity contains the base linear velocity, which no on-board sensor measures directly, so prior work
+        confines the capture point to rewards and privileged critics. A change of frame removes this obstacle.
+        Expressing CoM velocity relative to the support foot cancels the base velocity exactly, leaving a capture-point
+        state computable from joint encoders and an inertial measurement unit alone.</p>
+      <p>We feed this state directly to the deployed actor and pair it with a reward library translated term by term
+        from human postural control. Trained with asymmetric FastSAC and no distillation, the resulting policy, DDC,
+        holds a clean single-leg stance in simulation on <strong>89 of 90 held-out motions</strong> across nine pose
+        classes and runs on a Unitree G1. Across three training seeds, removing the observation alone lowers the mean
+        clean-stance rate by <strong>40.7 percentage points</strong> and by <strong>51.2</strong> under deployment noise.</p>
+      <p>We release the policy, the data and a method-agnostic MuJoCo benchmark that scores released policies on the
+        same held-out motions. Together these make single-leg balance a capability the field can measure and build
+        into general policies.</p>
     </div>
   </section>
 }
