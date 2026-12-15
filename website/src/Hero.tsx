@@ -93,7 +93,9 @@ export function Hero() {
             {authors.slice(-2).map(name => <span key={name}>{name}<sup>*</sup></span>)}
           </span>
         </div>
-        <p className="affiliation"><Icon name="university" />Peking University</p>
+        <a className="affiliation" href="https://english.pku.edu.cn/" target="_blank" rel="noreferrer">
+          <img src="./media/icons/pku-white.png" width="360" height="360" alt="Peking University" />
+        </a>
         <p className="correspondence">
           <span><sup>*</sup>Corresponding authors</span>
           <a href="mailto:yixin.zhu@pku.edu.cn">yixin.zhu@pku.edu.cn</a>

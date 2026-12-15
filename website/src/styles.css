@@ -90,7 +90,7 @@ svg { display: block; width: 1.2em; height: 1.2em; flex-shrink: 0; }
   align-items: center;
 }
 .hero-copy { position: relative; z-index: 1; padding-block: clamp(44px, 4vw, 66px); }
-.metadata, .correspondence, .authors, .affiliation { display: flex; align-items: center; flex-wrap: wrap; }
+.metadata, .correspondence, .authors { display: flex; align-items: center; flex-wrap: wrap; }
 .metadata { gap: 16px; font: 15px/1.4 var(--mono); color: var(--muted); }
 .metadata a, .hero-copy sup { color: var(--mint); }
 .metadata::before { content: ""; width: 32px; height: 2px; background: var(--mint); }
@@ -120,9 +120,13 @@ h1 em {
 .authors span { white-space: nowrap; }
 .corresponding-authors { display: inline-flex; column-gap: inherit; }
 .hero-copy sup { font-size: .75em; line-height: 0; margin-inline: 2px; }
-.affiliation { gap: 9px; margin-top: 19px; font-size: clamp(17px,1.3vw,20px); font-weight: 600; }
-.affiliation svg { color: var(--mint); width: 1.1em; }
-.correspondence { gap: 5px 17px; margin-top: 9px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.affiliation {
+  display: block;
+  width: clamp(60px, 4.8vw, 72px);
+  margin-block: 22px;
+  border-radius: 50%;
+}
+.correspondence { gap: 5px 17px; color: var(--muted); font-size: 15px; line-height: 1.5; }
 .correspondence sup { margin: 0 4px 0 0; }
 .robot {
   position: relative;
@@ -214,8 +218,7 @@ h1 em {
 @media (min-width: 1101px) and (min-aspect-ratio: 5/3) and (max-height: 900px) {
   :root { --header: 66px; }
   h1 { font-size: min(4vw, 60px); margin: 16px 0 22px; }
-  .affiliation { margin-top: 13px; }
-  .correspondence { margin-top: 6px; }
+  .affiliation { width: 60px; margin-block: 18px; }
   .annotations text { font-size: 34px; }
   .chapters { padding-block: 14px 24px; }
   .chapter-list { margin-top: 12px; }
@@ -248,12 +251,12 @@ h1 em {
   .hero { background: radial-gradient(ellipse 76% 42% at 50% 78%, #1a3e4f, #102332 53%, transparent); }
   .hero-inner { display: flex; flex-direction: column; }
   .hero-copy { padding: 36px 0 0; text-align: center; width: 100%; }
-  .authors, .correspondence, .affiliation, .metadata { justify-content: center; margin-inline: auto; }
+  .authors, .correspondence, .metadata { justify-content: center; margin-inline: auto; }
   .metadata::before { display: none; }
   h1 { font-size: clamp(26px, 7.6vw, 46px); line-height: 1.08; margin: 18px 0 22px; }
   .authors { font-size: 17px; gap: 5px 16px; }
-  .affiliation { font-size: 17px; margin-top: 13px; }
-  .correspondence { margin-top: 7px; gap: 1px 14px; }
+  .affiliation { width: 56px; margin: 18px auto; }
+  .correspondence { gap: 1px 14px; }
   .robot { width: min(100%, 450px); margin: 6px auto 10px; }
   .chapters { padding: 22px 0 32px; }
   .chapter-heading h2 { font-size: clamp(21px, 5.6vw, 27px); }
