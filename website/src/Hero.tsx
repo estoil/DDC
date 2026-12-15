@@ -5,10 +5,12 @@ import { Icon } from './Icon'
 export function Header({ onWatch }: { onWatch: () => void }) {
   return <header className="site-header">
     <div className="wrap header-inner">
-      <a href="#top" className="brand">
-        <img src="./mark.svg" alt="" width="38" height="38" />
-        DDC<span>Deployable Dynamic-CoM</span>
-      </a>
+      <div className="identity">
+        <a className="affiliation" href="https://english.pku.edu.cn/" target="_blank" rel="noreferrer">
+          <img src="./media/icons/pku-white.png" width="360" height="360" alt="Peking University" />
+        </a>
+        <a href="#top" className="brand">DDC<span>Deployable Dynamic-CoM</span></a>
+      </div>
       <nav className="resources" aria-label="Research resources">
         <a className="paper" href={paper.pdfUrl} target="_blank" rel="noreferrer"><Icon name="paper" />Paper</a>
         <button onClick={onWatch} aria-haspopup="dialog"><Icon name="video" />Video</button>
@@ -93,9 +95,6 @@ export function Hero() {
             {authors.slice(-2).map(name => <span key={name}>{name}<sup>*</sup></span>)}
           </span>
         </div>
-        <a className="affiliation" href="https://english.pku.edu.cn/" target="_blank" rel="noreferrer">
-          <img src="./media/icons/pku-white.png" width="360" height="360" alt="Peking University" />
-        </a>
         <p className="correspondence">
           <span><sup>*</sup>Corresponding authors</span>
           <a href="mailto:yixin.zhu@pku.edu.cn">yixin.zhu@pku.edu.cn</a>
