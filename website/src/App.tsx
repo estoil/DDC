@@ -140,7 +140,7 @@ export default function App() {
       <BibTeX />
     </main>
     <footer className="wrap">
-      <span>DDC · Peking University</span>
+      <span>DDC</span>
       <a className="link" href="#top">Back to top <Icon name="up" /></a>
     </footer>
     {startFrame !== null && <Film frame={startFrame} onClose={() => setStartFrame(null)} />}
